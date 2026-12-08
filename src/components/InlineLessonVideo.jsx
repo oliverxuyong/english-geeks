@@ -29,7 +29,7 @@ export function InlineLessonVideo({ src, poster }) {
       className="full-video"
       controls
       playsInline
-      preload="auto"
+      preload="metadata"
       poster={poster || undefined}
       src={src}
     >

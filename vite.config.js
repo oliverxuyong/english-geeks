@@ -39,5 +39,17 @@ export default defineConfig({
   ],
   server: {
     host: true,
+    // .venv-spacy is ~20k files and a 200MB torch library. Watching it
+    // (or the lesson mp4/mp3 files) is what heats the machine during `vite`.
+    watch: {
+      ignored: [
+        '**/.git/**',
+        '**/node_modules/**',
+        '**/.venv-spacy/**',
+        '**/dist/**',
+        '**/scripts/.whisper-out/**',
+        '**/*.{mp4,mp3,m4a,wav,mov,mkv}',
+      ],
+    },
   },
 })

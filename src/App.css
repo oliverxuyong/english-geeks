@@ -37,6 +37,7 @@ body {
   margin: 0;
   font-size: 36px;
   letter-spacing: -0.5px;
+  color: #121212;
 }
 
 .hero-subtitle {
@@ -91,6 +92,83 @@ body {
   cursor: pointer;
 }
 
+.hero-index {
+  text-align: left;
+}
+
+.hero-index-intro {
+  margin: 12px 0 0;
+  max-width: 42rem;
+  font-size: 15px;
+  color: #666;
+}
+
+.lesson-index-list {
+  list-style: disc;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.lesson-index-link {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #1d1d1f;
+  text-decoration: underline;
+  text-decoration-color: #ccc;
+  text-underline-offset: 3px;
+  text-align: left;
+}
+
+.lesson-index-link:hover {
+  background: transparent;
+  border: none;
+  color: #0055b3;
+  text-decoration-color: currentColor;
+}
+
+.lesson-index-link h2 {
+  margin: 0;
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  color: #121212;
+}
+
+.lesson-index-link p {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+}
+
+.lesson-nav {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.lesson-nav-back {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  text-decoration: none;
+}
+
+.lesson-nav-back:hover {
+  color: #1d1d1f;
+  text-decoration: underline;
+}
+
 .layout {
   width: 100%;
   margin: 0;
@@ -107,6 +185,7 @@ body {
 
 .panel h2 {
   margin-top: 40px;
+  color: #121212;
 }
 
 .panel>p {
