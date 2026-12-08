@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { execSync, spawnSync } from "node:child_process";
 import ffmpegStatic from "ffmpeg-static";
 import { splitSentences, tokenizeWords, padId, buildWordRecords } from "./lib/tokenize.mjs";
-import { buildBlanksWithSpacy } from "./lib/spacyBlankRules.mjs";
+import { buildBlanksWithSpacy, isSpacyBlankingAvailable } from "./lib/spacyBlankRules.mjs";
 import { emitLessonJs, ensurePublicDir, audioUrl } from "./lib/emitLesson.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -353,6 +353,14 @@ async function enrichWithOpenAI(lesson) {
 }
 
 function buildLessonFromSentences(sentenceTexts, opts, timings = null) {
+  if (!isSpacyBlankingAvailable()) {
+    throw new Error(
+      "spaCy blanking is required before a lesson is finished. " +
+        "export PYTHON=\"$(pwd)/.venv-spacy/bin/python\" && node scripts/apply-spacy-blanks.mjs <lessonId>. " +
+        "blank_out_designated_words.py levels: 2 beginner, 4 intermediate, 5 advanced. " +
+        "Do not ship blankRules.mjs output.",
+    );
+  }
   const publicDir = ensurePublicDir(opts.id, ROOT);
   const sentences = sentenceTexts.map((english, idx) => {
     const index = idx + 1;

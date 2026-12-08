@@ -43,8 +43,19 @@ function stopActiveAudio() {
   }
 }
 
-export function stopAllPlayback() {
+function pausePlayingVideos(except) {
+  if (typeof document === "undefined") return;
+  for (const video of document.querySelectorAll("video")) {
+    if (video === except || video.paused) continue;
+    video.pause();
+  }
+}
+
+/** Stop sentence audio, full audio, lesson video, speech synthesis, and practice STT. */
+export function stopAllPlayback(except) {
+  stopSttBeforePlayback();
   stopActiveAudio();
+  pausePlayingVideos(except);
   if (typeof window !== "undefined" && window.speechSynthesis) {
     window.speechSynthesis.cancel();
   }
@@ -116,9 +127,7 @@ export function toggleSpeakWord(text, audioUrl, { playbackRate = 1 } = {}) {
 }
 
 export function speakWord(text, audioUrl, { playbackRate = 1 } = {}) {
-  stopSttBeforePlayback();
-  stopActiveAudio();
-  notifyStopListeners();
+  stopAllPlayback();
   activeToggleKey = playbackKey(audioUrl, playbackRate);
 
   if (!audioUrl) {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PracticeCard } from "./PracticeCard";
 import { useSpeechRecognition } from "../hooks/useSpeechRecognition";
+import { stopAllPlayback } from "../utils/playAudio";
 
 const LEVELS = [
   { id: "beginner", label: "Beginner" },
@@ -56,8 +57,8 @@ export function PracticeSection({ lesson }) {
     setSelectedWord(null);
     clearFullText();
     setMatchedWordIndexes(new Set());
-    stopSpeaking();
-  }, [clearFullText, stopSpeaking]);
+    stopAllPlayback();
+  }, [clearFullText]);
 
   function goPrevious() {
     clearSentenceState();

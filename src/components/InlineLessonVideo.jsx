@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { stopAllPlayback } from "../utils/playAudio";
 
 /**
  * Inline video with first-frame preview on iOS (playsInline + optional poster).
@@ -30,6 +31,7 @@ export function InlineLessonVideo({ src, poster }) {
       controls
       playsInline
       preload="metadata"
+      onPlay={() => stopAllPlayback(ref.current)}
       poster={poster || undefined}
       src={src}
     >

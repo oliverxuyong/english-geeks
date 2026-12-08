@@ -44,12 +44,20 @@ node scripts/build-lesson.mjs \
   --subtitle "英语极客"
 ```
 
+Required after every lesson build (do not skip; `blankRules.mjs` is not a substitute):
+
+```bash
+export PYTHON="$(pwd)/.venv-spacy/bin/python"
+node scripts/apply-spacy-blanks.mjs <lessonId>
+```
+
+That runs `scripts/lib/blank_out_designated_words.py`: level 2 = beginner, 4 = intermediate, 5 = advanced.
+
 Optional after build:
 
 ```bash
 node scripts/patch-lesson-enrich.mjs          # sentence Chinese + vocab cards
 node scripts/apply-word-glosses.mjs           # per-word IPA / 中文 / English
-node scripts/apply-spacy-blanks.mjs           # spaCy blanks (needs requirements-spacy.txt)
 ```
 
 spaCy setup (one-time, for grammar-based blanks). Prefer the project venv (system `pip` often fails on macOS):
@@ -80,9 +88,16 @@ node scripts/build-lesson.mjs --media recording.mp3 --id lesson002 --enrich
 
 Whisper provides segment timestamps; ffmpeg cuts `s001.mp3`, … and copies `full.mp3`.
 
+Then blank the lesson. This step is required:
+
+```bash
+export PYTHON="$(pwd)/.venv-spacy/bin/python"
+node scripts/apply-spacy-blanks.mjs lesson002
+```
+
 ### Blank rules
 
-Practice blanks: spaCy `scripts/lib/blank_out_designated_words.py` when installed (level **2** = beginner, **4** = intermediate, **5** = advanced); otherwise fallback in `scripts/lib/blankRules.mjs`.
+Practice blanks come from `scripts/lib/blank_out_designated_words.py` (level **2** = beginner, **4** = intermediate, **5** = advanced). Run `apply-spacy-blanks.mjs` before a lesson is finished. `scripts/lib/blankRules.mjs` is only an internal fallback and must not be what ships.
 
 ### Enrich (optional)
 

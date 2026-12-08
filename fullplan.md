@@ -94,7 +94,8 @@ New folder: `scripts/` (run locally, not shipped to users). Two entry paths (see
 | Transcribe | **Whisper** (OpenAI API or `whisper.cpp` locally) | Full text + word/segment timestamps |
 | Sentence split | Rules on `.?!` + max length; optional align to Whisper segments | 10–20 sentences |
 | Word tokenize | NLP-lite split (preserve punctuation attachment policy) | `words[]` |
-| Enrich | OpenAI / DeepL + CMUdict / LLM | `chinese`, `word.ipa`, `vocabulary[]`, `blanks` |
+| **Blanks (required)** | `export PYTHON="$(pwd)/.venv-spacy/bin/python"` then `node scripts/apply-spacy-blanks.mjs <lessonId>` | `scripts/lib/blank_out_designated_words.py`: level **2** = 初级, **4** = 中级, **5** = 高级. Do not ship a lesson blanked by `blankRules.mjs`. |
+| Enrich | OpenAI / DeepL + CMUdict / LLM | `chinese`, `word.ipa`, `vocabulary[]` |
 | Audio cut | **ffmpeg** `-ss` / `-to` from segment times | `full.mp3`, `s001.mp3`, … |
 | Emit | Template → | `src/data/lesson002.js` + copy files to `public/` |
 
@@ -104,7 +105,8 @@ New folder: `scripts/` (run locally, not shipped to users). Two entry paths (see
 | ---- | ---- | ------ |
 | Sentence split | Same rules as Path A on pasted/uploaded `.txt` | 10–20 sentences |
 | Word tokenize | Same as Path A | `words[]` |
-| Enrich | Same as Path A | `chinese`, `word.ipa`, `vocabulary[]`, `blanks` |
+| **Blanks (required)** | Same as Path A: `node scripts/apply-spacy-blanks.mjs <lessonId>` with `PYTHON=.venv-spacy/bin/python` | Levels 2 / 4 / 5. Not `blankRules.mjs`. |
+| Enrich | Same as Path A | `chinese`, `word.ipa`, `vocabulary[]` |
 | Text-to-speech | Edge TTS / OpenAI TTS per sentence (+ optional `full.mp3` concat) | `s001.mp3`, … |
 | Emit | Template → | `src/data/lesson002.js` + copy files to `public/` |
 

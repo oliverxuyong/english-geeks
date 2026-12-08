@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { alignTranscriptToReference, findMatchedWordIndexes } from "../utils/lcsMatch";
 import { applySpeechPhrases } from "../utils/speechPhrases";
-import { setSpeechRecognitionStop } from "../utils/playAudio";
+import { setSpeechRecognitionStop, stopAllPlayback } from "../utils/playAudio";
 
 const SILENCE_MS = 1400;
 
@@ -175,12 +175,12 @@ export function useSpeechRecognition({ words, referenceText, onMatchUpdate }) {
       return;
     }
 
-    stopSpeaking();
+    stopAllPlayback();
     setAttemptEnded(false);
     shouldListenRef.current = true;
     setIsListening(true);
     startRecognition();
-  }, [startRecognition, stopSpeaking]);
+  }, [startRecognition]);
 
   useEffect(() => () => stopSpeaking(), [stopSpeaking]);
 
