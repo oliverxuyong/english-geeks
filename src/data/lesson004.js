@@ -279,27 +279,27 @@ export const lesson004 = {
     {
       "id": "s003",
       "index": 3,
-      "english": "Wow.",
-      "chinese": "哇。",
+      "english": "Well.",
+      "chinese": "嗯。",
       "audioUrl": "/lessons/lesson004/s003.mp3",
       "words": [
         {
           "id": "s003-w001",
-          "text": "Wow",
-          "ipa": "/waʊ/",
-          "chinese": "哇",
-          "english": "a sound of surprise"
+          "text": "Well",
+          "ipa": "/wɛl/",
+          "chinese": "嗯",
+          "english": "a word that starts a remark"
         }
       ],
       "blanks": {
         "beginner": [
-          "W__"
+          "W___"
         ],
         "intermediate": [
-          "W__"
+          "W___"
         ],
         "advanced": [
-          "___"
+          "____"
         ]
       }
     },
